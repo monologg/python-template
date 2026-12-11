@@ -40,6 +40,7 @@ make quality  # the same checks as CI; changes no files
 - Write workflows so they also run on self-hosted runners: no `sudo` or global paths such as `/usr/local/bin` (unpack into `RUNNER_TEMP` and expose it with `GITHUB_PATH`), no hard-coded architecture (detect it with `uname -s`/`uname -m`), skip downloads of tools that are already installed, support both `sha256sum` and `shasum -a 256`, and use no fixed container names or host ports.
 - Never attach a self-hosted runner to a public repository: a PR from a fork runs its code on that machine. Do not use `pull_request_target` to give fork PRs secrets.
 - Workflows declare `permissions: contents: read` unless a job needs more.
+- Write an action with its major tag (`actions/checkout@v7`). Pin an action that publishes no major tag to an exact release: `astral-sh/setup-uv` has none from v8 on, so it is written like `@v10.4.2` and moved to a release at least 7 days old. Give setup-uv `require-checksums: true`: it then stops instead of installing a uv version whose checksum it does not know (move setup-uv up when that happens).
 
 ### Commits and PRs
 
